@@ -1,0 +1,27 @@
+seed: 42
+device: "auto"
+
+stack:
+  control_period_ms: 50.0
+  hazard_post_alarm_ms: 250.0
+  p_target: 0.05
+  delta_ac: 0.05
+  mrm_stabilization_ms: 145.0
+  imdp_grid_states: 25
+  calibration_samples: 500
+
+exp1:
+  num_steps: 20
+  regimes:
+    U1_local_refinement: 8
+    U2_contract_breach: 4
+    U3_shared_artifact: 5
+    U4_provenance_fault: 3
+
+exp2:
+  n_rep: 2000
+  delta_w_values: [0.00, 0.04, 0.05, 0.08, 0.12, 0.16, 0.20]
+  correlation_rho: 0.65
+
+exp3:
+  n_cycles_per_scenario: 200
