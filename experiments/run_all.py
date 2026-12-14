@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import platform
 from pathlib import Path
@@ -41,6 +42,27 @@ def write_dat_files(out_dir: Path, exp1: Dict[str, Any], exp2: Dict[str, Any]) -
             )
 
 
+def write_csv_files(
+    out_dir: Path, exp1: Dict[str, Any], exp2: Dict[str, Any], exp3: Dict[str, Any]
+) -> None:
+    """Export tabular CSV summaries for Exp 1, Exp 2, and Exp 3."""
+    with open(out_dir / "exp1_workload.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(exp1["per_step"][0].keys()))
+        writer.writeheader()
+        writer.writerows(exp1["per_step"])
+
+    with open(out_dir / "exp2_intervals.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(exp2["sweep"][0].keys()))
+        writer.writeheader()
+        writer.writerows(exp2["sweep"])
+
+    with open(out_dir / "exp3_switching.csv", "w", newline="") as f:
+        exp3_fields = list(dict.fromkeys(k for row in exp3["scenarios"] for k in row.keys()))
+        writer = csv.DictWriter(f, fieldnames=exp3_fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(exp3["scenarios"])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run all DualDelta-Cert experiments.")
     parser.add_argument("--config", type=str, default="configs/benchmark.yaml")
@@ -77,7 +99,8 @@ def main() -> None:
         json.dump(summary, f, indent=2)
 
     write_dat_files(out_dir, exp1, exp2)
-    print(f"[DualDelta-Cert] Saved summary_report.json and .dat tables to {out_dir}")
+    write_csv_files(out_dir, exp1, exp2, exp3)
+    print(f"[DualDelta-Cert] Saved summary_report.json, .csv, and .dat tables to {out_dir}")
 
 
 if __name__ == "__main__":

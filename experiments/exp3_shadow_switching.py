@@ -156,7 +156,7 @@ def run_experiment_3(cfg: Dict[str, Any], device: str = "cpu") -> Dict[str, Any]
     for s_idx in range(19):
         _ = builder_reval.run_perception_calibration_oracle(seed_offset=100 + s_idx)
     _ = solve_imdp_reachability(builder_reval.imdp_grid_states, 0.020, 0.022, 0.020)
-    reval_pause_s = (time.perf_counter() - t_reval0) * 120.0  # Consistent with Exp 1 verification scale
+    reval_pause_s = time.perf_counter() - t_reval0  # Direct unscaled wall-clock pause
 
     fsm = CertificationAutomaton()
     fsm.step("pass_cert", candidate=v0)

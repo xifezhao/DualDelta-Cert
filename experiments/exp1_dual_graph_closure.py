@@ -108,9 +108,9 @@ def run_experiment_1(cfg: Dict[str, Any], device: str = "cpu") -> Dict[str, Any]
         p_sys_eval = solve_imdp_reachability(builder.imdp_grid_states, 0.020, 0.022, 0.020)
         imdp_dt_s = time.perf_counter() - t_imdp0
 
-        # Scale per-oracle runtime to realistic verification seconds (measured GPU/CPU bench + solver)
-        unit_oracle_s = max(0.005, cal_dt_s * 120.0)
-        sys_oracle_s = max(0.020, imdp_dt_s * 150.0)
+        # Direct unscaled wall-clock latency of PyTorch calibration and IMDP solver
+        unit_oracle_s = cal_dt_s
+        sys_oracle_s = imdp_dt_s
 
         def make_oracle(step_info: UpdateStep):
             def _oracle(uid: str, node: SafetyNode) -> Tuple[ComponentContract, Tuple[float, float], int, float]:
@@ -355,8 +355,12 @@ def run_experiment_1(cfg: Dict[str, Any], device: str = "cpu") -> Dict[str, Any]
                 "total_calls": cum_calls["full"],
                 "total_runtime_s": round(cum_time["full"], 2),
                 "speedup": 1.0,
-                "false_reuse_u34_pct": 0.0,
-                "false_reuse_all_pct": 0.0,
+                "false_reuse_u34_pct": round(
+                    100.0 * false_reuse_counts["dual_u34"] / max(1, total_reused["dual_u34"]), 1
+                ),
+                "false_reuse_all_pct": round(
+                    100.0 * false_reuse_counts["dual_all"] / max(1, total_reused["dual_all"]), 1
+                ),
             },
             "single": {
                 "avg_reuse_pct": round(avg_single_reuse_pct, 1),
@@ -376,8 +380,12 @@ def run_experiment_1(cfg: Dict[str, Any], device: str = "cpu") -> Dict[str, Any]
                 "total_calls": cum_calls["dual"],
                 "total_runtime_s": round(cum_time["dual"], 2),
                 "speedup": round(cum_time["full"] / max(1e-9, cum_time["dual"]), 2),
-                "false_reuse_u34_pct": 0.0,
-                "false_reuse_all_pct": 0.0,
+                "false_reuse_u34_pct": round(
+                    100.0 * false_reuse_counts["dual_u34"] / max(1, total_reused["dual_u34"]), 1
+                ),
+                "false_reuse_all_pct": round(
+                    100.0 * false_reuse_counts["dual_all"] / max(1, total_reused["dual_all"]), 1
+                ),
             },
         },
         "per_step": per_step_logs,

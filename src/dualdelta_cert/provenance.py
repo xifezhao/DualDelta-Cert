@@ -78,7 +78,12 @@ def valid_evidence(
     tool_whitelist: Set[str],
     public_key: bytes,
 ) -> Tuple[int, Dict[str, bool]]:
-    """Evaluate executable 5-predicate ValidEvidence(e, t_now) (Definition 2, Eq. (2)-(7))."""
+    """Evaluate executable 5-predicate ValidEvidence(e, t_now) (Definition 2, Eq. (2)-(7)).
+
+    Note: In this reproducible benchmark, AuthFresh verifies an HMAC-SHA256
+    digest using a deterministic simulation key as a functional stand-in for
+    an accredited validator's asymmetric public-key signature.
+    """
     if record.is_deterministic:
         no_leak = True
         exch_audit = True

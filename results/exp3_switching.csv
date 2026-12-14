@@ -1,0 +1,6 @@
+scenario,active_wcet_ms,perturbation_pct,tau_switch_ms,downtime,takeover_tot_ms,cross_ver_bind,auto_rec_violation,final_state,downtime_s
+Shadow Staging (U1 Accepted),0.709,273.3,0.0063,0 ms (atomic swap),,0,0,CERTIFIED,
+Shadow Staging (U2/U4 Rejected),0.709,273.3,0.003,0 ms (rollback),,0,0,CERTIFIED,
+In-Place Upgrade (ota_inplace),0.19,0.0,0.0035,0.01 s,145.19,0,0,FALLBACK,0.01
+Mid-Staging Alarm (deg/wd),0.709,0.0,0.0043,Until revalidated,145.71,0,0,FALLBACK,
+Runtime Manifest Fault (evd_fail),0.19,0.0,0.0021,Until revalidated,145.19,0,0,FALLBACK,
