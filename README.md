@@ -6,7 +6,7 @@
 
 Companion reproducible research artifact for the manuscript *(preprint / under review)*:
 > **Incremental Safety Re-Certification of Learning-Enabled Control Systems via Dual-Graph Dependency Closure**  
-> Haiying Dong, Xiaofei Zhao (2026)
+> Xiaofei Zhao (2026)
 
 *(Note: This repository is a self-contained reproducibility artifact prepared for peer review; it has not yet undergone external ACM/IEEE Artifact Evaluation badging.)*
 
@@ -75,4 +75,4 @@ bash run_all.sh
 - **Data & Code Availability**: All synthetic benchmark generators, unit/integration tests, and generated outputs (`.json`, `.csv`, `.dat`) are included in this repository under the MIT License (`LICENSE`). No external proprietary or human-subject datasets are used.
 - **Ethics & Dual-Use**: This work studies formal safety verification and fail-closed runtime assurance for autonomous control systems using synthetic benchmarks and poses no foreseeable ethical or human-subject risks.
 - **Funding & Conflict of Interest**: This research received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors. The authors declare no competing financial or non-financial interests.
-- **Author Contributions (CRediT) & Maintainer Attribution**: Haiying Dong (Conceptualization, Methodology, Formal analysis, Writing – review & editing); Xiaofei Zhao (`xifezhao`, Methodology, Software, Validation, Investigation, Writing – original draft, Repository Maintainer).
+- **Author Contributions (CRediT) & Maintainer Attribution**: Xiaofei Zhao (`xifezhao`, Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Writing – original draft, Writing – review & editing, Repository Maintainer).
